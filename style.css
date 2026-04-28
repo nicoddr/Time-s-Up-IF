@@ -1,0 +1,410 @@
+:root {
+    --color-primary: #3558a2;
+    --color-primary-light: #4f73c6;
+    --color-secondary: #7ab1e8;
+    --color-white: #ffffff;
+    --color-bg: #f4f7f6;
+    --color-text: #2c3e50;
+    --color-text-muted: #7f8c8d;
+    --color-danger: #e74c3c;
+    --border-radius: 12px;
+    --shadow: 0 8px 20px rgba(53, 88, 162, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ========================================
+   WEB INTERFACE STYLES (Screen only)
+======================================== */
+@media screen {
+    .print-only {
+        display: none !important;
+    }
+
+    #app-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .logo-container {
+        display: inline-block;
+        background: var(--color-white);
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+    }
+
+    .header-logo {
+        height: 60px;
+        object-fit: contain;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        color: var(--color-primary);
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+
+    header h1 span {
+        color: var(--color-secondary);
+    }
+
+    .card-creation-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .neumorphic {
+        background: var(--color-white);
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+    }
+
+    .neumorphic:hover {
+        transform: translateY(-2px);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        color: var(--color-primary);
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid var(--color-secondary);
+        display: inline-block;
+        padding-bottom: 0.25rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e0e6ed;
+        border-radius: 8px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #fdfdfd;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+        outline: none;
+        border-color: var(--color-secondary);
+        box-shadow: 0 0 0 3px rgba(122, 177, 232, 0.2);
+    }
+
+    .help-text {
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        margin-bottom: 1rem;
+    }
+
+    code {
+        background: #eef2f5;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        color: var(--color-primary);
+    }
+
+    button {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-primary {
+        background: var(--color-primary);
+        color: var(--color-white);
+        width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        background: var(--color-primary-light);
+        box-shadow: 0 4px 12px rgba(53, 88, 162, 0.2);
+    }
+
+    .btn-secondary {
+        background: var(--color-secondary);
+        color: var(--color-white);
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+        background: #6398cd;
+    }
+    
+    .btn-print {
+        background: #27ae60;
+        color: white;
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+    }
+
+    .btn-print:hover:not(:disabled) {
+        background: #2ecc71;
+        box-shadow: 0 6px 16px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-danger {
+        background: transparent;
+        color: var(--color-danger);
+        border: 2px solid var(--color-danger);
+    }
+
+    .btn-danger:hover {
+        background: var(--color-danger);
+        color: white;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .stats {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    /* Web Preview Grid */
+    .cards-grid-preview {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card-preview {
+        background: var(--color-white);
+        border: 2px solid var(--color-secondary);
+        border-radius: 12px;
+        aspect-ratio: 2.5/3.5;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+    }
+
+    .card-preview .delete-btn {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: var(--color-danger);
+        color: white;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        padding: 0;
+        font-size: 14px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .card-preview .delete-btn:hover {
+        background: #c0392b;
+    }
+
+    .card-preview .logo {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: auto;
+    }
+
+    .card-preview .emoji {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-preview .word-fr {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        word-break: break-word;
+        line-height: 1.2;
+    }
+
+    .card-preview .word-lt {
+        font-size: 0.9rem;
+        color: var(--color-secondary);
+        font-weight: 600;
+        margin-top: 0.25rem;
+        word-break: break-word;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+======================================== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+        /* Enforce Exact printing */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    .page {
+        width: 100%;
+        height: 277mm; /* A4 height approx minus margins */
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        page-break-after: always;
+        gap: 0;
+        box-sizing: border-box;
+    }
+
+    .page:last-child {
+        page-break-after: auto;
+    }
+
+    .print-card {
+        border: 1px dashed #ccc; /* Guide for cutting */
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 5mm;
+        box-sizing: border-box;
+        overflow: hidden;
+        background: white;
+    }
+
+    /* RECTO CARD */
+    .print-card.recto::after {
+        content: '';
+        position: absolute;
+        top: 3mm;
+        left: 3mm;
+        right: 3mm;
+        bottom: 3mm;
+        border: 1.5mm solid var(--color-primary);
+        border-radius: 4mm;
+        pointer-events: none;
+    }
+
+    .print-card.recto .logo-corner {
+        position: absolute;
+        top: 5mm;
+        right: 5mm;
+        width: 16mm;
+        height: auto;
+        z-index: 10;
+    }
+
+    .print-card.recto .emoji {
+        font-size: 25mm;
+        margin-bottom: 5mm;
+    }
+
+    .print-card.recto .word-fr {
+        font-size: 8mm;
+        font-weight: 800;
+        color: var(--color-primary);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .print-card.recto .word-lt {
+        font-size: 5mm;
+        color: var(--color-secondary);
+        font-weight: 600;
+        margin-top: 2mm;
+    }
+
+    /* VERSO CARD */
+    .print-card.verso {
+        background-color: var(--color-primary); /* Dark Blue background for verso */
+    }
+
+    .print-card.verso::after {
+        content: '';
+        position: absolute;
+        top: 3mm;
+        left: 3mm;
+        right: 3mm;
+        bottom: 3mm;
+        border: 1.5mm solid white;
+        border-radius: 4mm;
+        pointer-events: none;
+    }
+
+    .print-card.verso .logo-center {
+        width: 60%;
+        height: auto;
+        background: transparent;
+    }
+}

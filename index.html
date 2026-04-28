@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créateur de Cartes Time's Up - Institut Français</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Interface Web (masquée à l'impression) -->
+    <div id="app-container" class="no-print">
+        <header>
+            <div class="logo-container">
+                <img src="Logo IF.png" alt="Logo Institut Français" class="header-logo">
+            </div>
+            <h1>Créateur de Cartes <span>Time's Up</span></h1>
+            <p>Générez facilement des cartes imprimables (Recto/Verso) bilingues français-lituanien.</p>
+            <div style="margin-top: 1rem;">
+                <a href="regles.html" class="btn-secondary" style="text-decoration:none; display:inline-block; padding: 0.5rem 1rem; width: auto;">📜 Imprimer les règles du jeu</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="card-creation-section">
+                <div class="card-form neumorphic">
+                    <h2>Ajouter une carte au paquet</h2>
+                    <form id="addCardForm">
+                        <div class="form-group">
+                            <label for="wordFr">Mot (Français) *</label>
+                            <input type="text" id="wordFr" placeholder="Ex: Chien" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wordLt">Traduction (Lituanien) *</label>
+                            <input type="text" id="wordLt" placeholder="Ex: Šuo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emoji">Emoji ou Symbole</label>
+                            <input type="text" id="emoji" placeholder="Ex: 🐶">
+                        </div>
+                        <button type="submit" class="btn-primary">Ajouter la carte</button>
+                    </form>
+                </div>
+
+                <div class="bulk-form neumorphic">
+                    <h2>Ajout Rapide (Format CSV)</h2>
+                    <p class="help-text">Collez votre liste au format <code>Mot Français,Traduction,Emoji</code> (un par ligne).</p>
+                    <textarea id="csvInput" rows="5" placeholder="Chat,Katė,🐱&#10;Maison,Namas,🏠"></textarea>
+                    <button id="btnImport" class="btn-secondary">Importer</button>
+                </div>
+            </section>
+
+            <section class="controls neumorphic">
+                <div class="stats">
+                    Cartes créées : <span id="cardCount">0</span>
+                </div>
+                <button id="btnPrint" class="btn-print" disabled>Imprimer les cartes (PDF)</button>
+                <button id="btnClear" class="btn-danger">Tout effacer</button>
+            </section>
+
+            <section class="preview-section">
+                <h2>Aperçu des cartes (<span id="previewCount">0</span>)</h2>
+                <div id="cardsList" class="cards-grid-preview">
+                    <!-- Les cartes apparaitront ici -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Zone d'impression (masquée sur le web) -->
+    <div id="print-zone" class="print-only">
+        <!-- Les pages A4 seront générées ici par le Javascript -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
